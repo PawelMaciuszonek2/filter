@@ -1,0 +1,34 @@
+﻿<Window x:Class="MovieTracker.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Moja Lista Filmów" Height="400" Width="350" Background="#F0F0F0">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0">
+            <TextBlock Text="Filtruj filmy:" FontWeight="Bold" Margin="0,0,0,5"/>
+            <TextBox Text="{Binding FilterText, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,15"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1">
+            <TextBlock Text="Tytuł nowego filmu:" FontWeight="Bold" Margin="0,0,0,5"/>
+            <DockPanel Margin="0,0,0,15">
+                <Button Content="Dodaj" Click="AddBtn_Click" Width="80" DockPanel.Dock="Right" Margin="10,0,0,0"/>
+                <TextBox x:Name="MovieInput" />
+            </DockPanel>
+        </StackPanel>
+
+        <ListBox Grid.Row="2" x:Name="MoviesListBox" 
+                 ItemsSource="{Binding MoviesView}" 
+                 DisplayMemberPath="Title" />
+
+        <Button Grid.Row="3" Content="Usuń zaznaczony film" Click="RemoveBtn_Click" 
+                Margin="0,15,0,0" Background="#FFC1C1"/>
+    </Grid>
+</Window>
